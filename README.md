@@ -16,7 +16,6 @@ repo's scripts; raw logs and CSVs are in [`results/`](results/).
 | What | Where | Result |
 |---|---|---|
 | TensorRT FP16 vs FP32, batch 1 | A100 | 0.3714 ms → **0.2992 ms** (2,692 → 3,342 FPS), 1.24× |
-| TensorRT FP16 vs FP32, batch 64 | Colab A100 | 0.370 → 0.294 ms per batch (172,975 → 217,835 FPS) |
 | Cross-runtime at batch 1 (Appendix 4.2.2) | A100 / host CPU | ONNX Runtime **on CPU** 2.5 ms → TensorRT FP16 on A100 0.39 ms |
 | Custom depthwise 3×3 kernel vs `F.conv2d` FP16 (layer-level) | Colab A100 | **1.6× / 2.0× / 2.1×** at C=16·112², C=32·56², C=64·28² |
 | Custom pointwise 1×1 kernel vs `F.conv2d` FP16 (layer-level) | Colab A100 | **2.1× / 2.1× / 2.6×** on the same shapes; drops to **0.7×** at C=128 (naive kernel loses to cuDNN) |
@@ -29,7 +28,7 @@ Appendix 9.2) is the single source of truth for every number above. Where this
 README, the notebooks, or the hardcoded plot arrays in `MobileNetCUDA.ipynb`
 disagree with it, **the report wins.**
 
-Three things the numbers do **not** say, stated explicitly:
+Four things the numbers do **not** say, stated explicitly:
 
 - **The batch-1 FP16-vs-FP32 row previously read 0.475 ms → 0.297 ms, 1.6×. That was
   wrong and has been removed.** The 0.475 ms came from a hardcoded array in a plotting
