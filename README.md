@@ -1,6 +1,6 @@
 # MobileNet Edge Deployment
 
-**On my portfolio:** https://enescaglar.com/#project-mobilenet — project card, write-up and an inline demo.
+**On my portfolio:** https://enescaglar.com/projects/mobilenet/ — project card, write-up and an inline demo.
 
 Profiling and accelerating **MobileNetV2** inference for edge/IoT deployment — from CPU
 thread-scaling and multi-GPU batch sweeps on Turkey's national HPC (TRUBA), through
